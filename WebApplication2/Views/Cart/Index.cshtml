@@ -1,0 +1,88 @@
+﻿@model IEnumerable<WebApplication2.Models.CartItem>
+
+<h2 class="mb-4 text-center">Your Cart </h2>
+
+@if (Model != null && Model.Any())
+{
+    <div class="table-responsive">
+
+        <table class="table table-bordered shadow-sm"
+               style="background-color:#FFF8F1; border:1px solid #E8D9C8;">
+
+            <thead style="background-color:#E8D9C8;">
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td>@item.Product.Name</td>
+
+                        <td>@item.Product.Price</td>
+
+                        <td>@item.Quantity</td>
+
+                        <td>
+                            @(item.Product.Price * item.Quantity)
+                        </td>
+
+                        <td>
+
+                            <a class="btn btn-sm btn-success"
+                               asp-action="Increase"
+                               asp-route-id="@item.Id">
+                                +
+                            </a>
+
+                            <a class="btn btn-sm btn-warning"
+                               asp-action="Decrease"
+                               asp-route-id="@item.Id">
+                                -
+                            </a>
+
+                            <a class="btn btn-sm btn-danger"
+                               asp-action="Remove"
+                               asp-route-id="@item.Id">
+                                Remove
+                            </a>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <hr />
+
+    <h4 class="mb-3">
+        Total Price:
+        <span class="text-success">@ViewBag.Total EGP</span>
+    </h4>
+
+    <a class="btn btn-primary"
+       asp-action="Checkout"
+       asp-controller="Cart">
+        Checkout 
+    </a>
+
+}
+else
+{
+    <div class="alert alert-info text-center">
+        Your cart is empty 
+    </div>
+}

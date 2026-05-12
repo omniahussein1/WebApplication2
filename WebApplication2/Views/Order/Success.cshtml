@@ -1,0 +1,35 @@
+﻿@model WebApplication2.Models.Order
+
+<div class="text-center p-5 shadow-sm rounded"
+     style="background-color:#FFF8F1; border:1px solid #E8D9C8; max-width:600px; margin:auto;">
+
+    <h2 class="mb-3 text-success"> Order Placed Successfully!</h2>
+
+    <p class="mb-2">
+        <strong>Order ID:</strong> #@Model.Id
+    </p>
+
+    <p class="mb-2">
+        <strong>Date:</strong> @Model.OrderDate
+    </p>
+
+    <p class="mb-4">
+        <strong>Total:</strong>
+        <span class="text-success">@Model.TotalAmount EGP</span>
+    </p>
+
+    <hr />
+
+    <a class="btn btn-primary w-100 mb-2"
+       asp-action="Index"
+       asp-controller="Order">
+        View My Orders 
+    </a>
+
+    <a class="btn btn-success w-100"
+       asp-action="Index"
+       asp-controller="Product">
+        Continue Shopping 
+    </a>
+
+</div>

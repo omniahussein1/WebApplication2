@@ -1,0 +1,60 @@
+﻿@model IEnumerable<WebApplication2.Models.Order>
+
+<h2 class="mb-4 text-center">My Orders </h2>
+
+@if (Model != null && Model.Any())
+{
+    <div class="table-responsive">
+
+        <table class="table table-bordered shadow-sm"
+               style="background-color:#FFF8F1; border:1px solid #E8D9C8;">
+
+            <thead style="background-color:#E8D9C8;">
+                <tr>
+                    <th>Order Id</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var order in Model)
+                {
+                    <tr>
+
+                        <td>#@order.Id</td>
+
+                        <td>@order.OrderDate</td>
+
+                        <td>
+                            <span class="text-success">
+                                @order.TotalAmount EGP
+                            </span>
+                        </td>
+
+                        <td>
+                            <a class="btn btn-sm btn-primary"
+                               asp-action="Details"
+                               asp-route-id="@order.Id">
+                                View Details 
+                            </a>
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+}
+else
+{
+    <div class="alert alert-info text-center">
+        No orders yet 
+    </div>
+}

@@ -1,0 +1,32 @@
+﻿@model WebApplication2.ViewModels.LoginViewModel
+
+<h2 class="mb-4 text-center">Login </h2>
+
+<form asp-action="Login" method="post"
+      class="p-4 shadow-sm rounded mx-auto"
+      style="max-width:400px; background-color:#FFF8F1; border:1px solid #E8D9C8;">
+
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+    <!-- Email -->
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input asp-for="Email" class="form-control" placeholder="Enter email" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <!-- Password -->
+    <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input asp-for="Password" type="password" class="form-control" placeholder="Enter password" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+
+    <!-- Button -->
+    <button type="submit"
+            class="btn btn-success w-100"
+            style="background-color:#2E7D32; border:none;">
+        Login
+    </button>
+
+</form>

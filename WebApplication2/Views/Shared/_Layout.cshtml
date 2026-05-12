@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title> Royal Haven</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+
+<body style="background-color:#F3EDE3; display:flex; flex-direction:column; min-height:100vh;">
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-dark"
+             style="background-color:#4E342E;">
+
+            <div class="container-fluid">
+
+                <a class="navbar-brand text-light"
+                   asp-controller="Product"
+                   asp-action="Index">
+                    Royal Haven
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target=".navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+
+                    <ul class="navbar-nav flex-grow-1">
+
+                        <li class="nav-item">
+                            <a class="nav-link text-light"
+                               asp-controller="Product"
+                               asp-action="Index">
+                                Products
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-light"
+                               asp-controller="Cart"
+                               asp-action="Index">
+                                Cart
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-light"
+                               asp-controller="Order"
+                               asp-action="Index">
+                                Orders
+                            </a>
+                        </li>
+
+                    </ul>
+
+                    <!-- Auth Buttons -->
+                    <div class="d-flex gap-2">
+
+                        <a class="btn btn-outline-light btn-sm"
+                           asp-controller="Account"
+                           asp-action="Login">
+                            Login
+                        </a>
+
+                        <a class="btn btn-success btn-sm"
+                           style="background-color:#2E7D32; border:none;"
+                           asp-controller="Account"
+                           asp-action="Register">
+                            Register
+                        </a>
+
+                        <a class="btn btn-danger btn-sm"
+                           asp-controller="Account"
+                           asp-action="Login">
+                            Logout
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTENT -->
+    <div class="container" style="flex:1;">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="text-center text-white p-3"
+            style="background-color:#4E342E; margin-top:auto;">
+
+        &copy; 2026 -  Royal Haven
+
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+﻿@model WebApplication2.Models.Order
+
+<h2 class="mb-4 text-center">Order Details </h2>
+
+<div class="p-4 shadow-sm rounded mb-4"
+     style="background-color:#FFF8F1; border:1px solid #E8D9C8;">
+
+    <p><strong>Order Id:</strong> #@Model.Id</p>
+    <p><strong>Date:</strong> @Model.OrderDate</p>
+    <p><strong>Total:</strong> <span class="text-success">@Model.TotalAmount EGP</span></p>
+
+</div>
+
+<h4 class="mb-4 text-center">Products </h4>
+
+<div class="table-responsive">
+
+    <table class="table table-bordered shadow-sm"
+           style="background-color:#FFF8F1; border:1px solid #E8D9C8;">
+
+        <thead style="background-color:#E8D9C8;">
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in ViewBag.Items)
+            {
+                <tr>
+
+                    <td>@item.Product.Name</td>
+
+                    <td>@item.Price</td>
+
+                    <td>@item.Quantity</td>
+
+                    <td>
+                        @(item.Price * item.Quantity)
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
